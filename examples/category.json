@@ -1,0 +1,13 @@
+{
+  "name": "Delivery Status",
+  "very_important": [
+    "delivery NEAR delayed",
+    "\"where is my order\""
+  ],
+  "important": [
+    "\"tracking number\""
+  ],
+  "avoid": [
+    "\"delivery confirmation\""
+  ]
+}

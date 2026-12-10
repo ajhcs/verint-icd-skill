@@ -1,0 +1,16 @@
+<categories Version="10.0.0.0">
+  <category name="Fictional Delivery Template" id="8" identity="101"
+            state="ACTIVE" min-cat-rank="2" min-export-cat-rank="3">
+    <ScriptType>0</ScriptType>
+    <key-terms>delivery NEAR address</key-terms>
+    <support-terms />
+    <avoid-terms />
+    <meta-data>
+      <Param>
+        <Name>GroupsList</Name>
+        <Operator>OR</Operator>
+        <Value DisplayString="Fictional Dispatch">101</Value>
+      </Param>
+    </meta-data>
+  </category>
+</categories>

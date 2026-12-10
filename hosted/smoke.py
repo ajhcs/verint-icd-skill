@@ -25,6 +25,7 @@ EXAMPLE_XML = (REPO / "examples/template.xml").read_bytes()
 TOOLS = {
     "validate_category", "inspect_category_export", "build_inactive_category", "convert_category_export"
 }
+HTTP_HEADERS = {"User-Agent": "verint-icd-smoke/0.1"}
 
 
 async def call(client: Client, name: str, arguments: dict) -> dict:
@@ -148,7 +149,7 @@ def check_http(endpoint: str) -> None:
         ("/privacy", b"processes arguments and results in memory"),
         ("/terms", b"Test Category"),
     ):
-        with urlopen(origin + path, timeout=15) as response:
+        with urlopen(Request(origin + path, headers=HTTP_HEADERS), timeout=15) as response:
             assert response.status == 200 and response.headers["Cache-Control"] == "no-store", path
             body = response.read()
             if isinstance(expected, dict):
@@ -158,13 +159,15 @@ def check_http(endpoint: str) -> None:
             else:
                 assert expected in body, path
 
-    content_type = {"Content-Type": "application/json", "Accept": "application/json, text/event-stream"}
+    rpc_headers = {
+        **HTTP_HEADERS, "Content-Type": "application/json", "Accept": "application/json, text/event-stream"
+    }
     for request, status in (
-        (Request(endpoint), 405),
-        (Request(endpoint, data=b"{}", headers={**content_type, "Origin": "https://example.invalid"}), 403),
-        (Request(endpoint, data=b"{}", headers={**content_type, "Content-Encoding": "gzip"}), 415),
-        (Request(endpoint, data=b" " * (160 * 1024 + 1), headers=content_type), 413),
-        (Request(endpoint, data=iter([b" " * (80 * 1024), b" " * (80 * 1024 + 1)]), headers=content_type), 413),
+        (Request(endpoint, headers=HTTP_HEADERS), 405),
+        (Request(endpoint, data=b"{}", headers={**rpc_headers, "Origin": "https://example.invalid"}), 403),
+        (Request(endpoint, data=b"{}", headers={**rpc_headers, "Content-Encoding": "gzip"}), 415),
+        (Request(endpoint, data=b" " * (160 * 1024 + 1), headers=rpc_headers), 413),
+        (Request(endpoint, data=iter([b" " * (80 * 1024), b" " * (80 * 1024 + 1)]), headers=rpc_headers), 413),
     ):
         try:
             with urlopen(request, timeout=15):

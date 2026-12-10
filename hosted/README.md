@@ -69,7 +69,7 @@ Read the entry back from the registry and compare its endpoint and version with 
 
 ## Prepare the ChatGPT Directory submission
 
-Build a review ZIP from the repository root. It uses the Codex compatibility layout for the public remote MCP connection and includes an icon, the service URLs, five positive cases, and three negative cases.
+Build a review ZIP from the repository root. It includes the remote MCP connection, the hosted category skill, an icon, the service URLs, five positive cases, and three negative cases.
 
 ```sh
 python3 hosted/package_chatgpt.py --output local/verint-icd-0.1.0-chatgpt.zip
@@ -78,3 +78,11 @@ python3 hosted/package_chatgpt.py --output local/verint-icd-0.1.0-chatgpt.zip
 Review the service's privacy and terms pages before submission. After uploading the ZIP, connect the MCP in the developer dashboard and store the exact challenge value from the dashboard using `wrangler secret put OPENAI_APPS_CHALLENGE` in the selected account. Confirm that `/.well-known/openai-apps-challenge` returns that value as plain text.
 
 Run the [review cases](chatgpt/.codex-plugin/plugin.json) with synthetic inputs in ChatGPT desktop and mobile. Verify how the clients present returned file resources. Record the walkthrough and provide a reviewer-accessible video URL in the dashboard or rebuild with `--demo-url` and a new ZIP path. Submit for review and publish the approved package from the dashboard. [OpenAI submission guide](https://developers.openai.com/plugins/deploy/submission)
+
+### Check the same result on desktop and mobile
+
+Set up the custom MCP connection in [ChatGPT on the web](https://chatgpt.com/plugins) from a workspace that can add an MCP server. Use the installed plugin in a fresh desktop chat and again in the mobile app if the plugin appears there. Record which client selected each tool and whether it could save the returned ICD. [OpenAI custom MCP testing guide](https://developers.openai.com/plugins/deploy/connect-chatgpt)
+
+> Use Verint ICD Category Tools to validate a fictional category named Delivery Status. Its only Very Important term is `delivery NEAR delayed`, its only Important term is `"tracking number"`, and its only Avoid term is `"delivery confirmation"`. Preserve the quotation marks. Build it with the built-in fictional template. Show the term count, state, and SHA-256 and offer the ICD download.
+
+The expected tool calls are `validate_category` and `build_inactive_category`. Check for three terms, state `INACTIVE`, and SHA-256 `b503a68438bc6429dfd7f488929caf2c6baf41284fd90888128660f70a58f548`.

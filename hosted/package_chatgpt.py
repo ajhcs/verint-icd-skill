@@ -37,6 +37,7 @@ def main() -> None:
         manifest_path: (json.dumps(manifest, ensure_ascii=False, indent=2) + "\n").encode("utf-8"),
         mcp_path: (source / mcp_path).read_bytes(),
         "assets/icon.png": (source / "assets/icon.png").read_bytes(),
+        "skills/verint-icd-hosted/SKILL.md": (source / "skills/verint-icd-hosted/SKILL.md").read_bytes(),
     }
     args.output.parent.mkdir(parents=True, exist_ok=True)
     with ZipFile(args.output, "x") as archive:

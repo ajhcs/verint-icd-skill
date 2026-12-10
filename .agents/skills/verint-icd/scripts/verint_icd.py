@@ -3,6 +3,7 @@
 
 import argparse
 import json
+import re
 import sys
 from pathlib import Path
 from xml.etree import ElementTree as XML
@@ -15,6 +16,7 @@ TERM_FIELDS = {
 }
 MAX_TERMS = 30
 MAX_NAME_LENGTH = 54
+INVALID_XML_CHARACTER = re.compile(r"[^ \t\r\n\u0021-\uD7FF\uE000-\uFFFD\U00010000-\U0010FFFF]")
 
 
 def apply_mask(data: bytes) -> bytes:
@@ -87,6 +89,8 @@ def validate_definition(spec: dict) -> dict:
         raise ValueError(f"Set a category name of 1–{MAX_NAME_LENGTH} characters.")
     if any(character in name for character in "\r\n\t"):
         raise ValueError("Use a single-line category name.")
+    if INVALID_XML_CHARACTER.search(name):
+        raise ValueError("The category name contains a character that XML cannot represent.")
 
     for field in TERM_FIELDS:
         terms = spec[field]
@@ -97,6 +101,8 @@ def validate_definition(spec: dict) -> dict:
                 raise ValueError(f"{field} entry {index} must be a nonempty string.")
             if any(character in term for character in ",\r\n"):
                 raise ValueError(f"{field} entry {index} must be one line without commas.")
+            if INVALID_XML_CHARACTER.search(term):
+                raise ValueError(f"{field} entry {index} contains a character that XML cannot represent.")
     count = sum(len(spec[field]) for field in TERM_FIELDS)
     if count > MAX_TERMS:
         raise ValueError(f"The category has {count} terms. The maximum is {MAX_TERMS}.")

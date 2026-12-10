@@ -2,3 +2,10 @@ __pycache__/
 *.py[cod]
 *.icd
 /local/
+/hosted/.venv/
+/hosted/.venv-workers/
+/hosted/.wrangler/
+/hosted/node_modules/
+/hosted/python_modules/
+/hosted/src/verint_icd.py
+/hosted/src/release_data.py

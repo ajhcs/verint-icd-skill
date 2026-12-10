@@ -1,0 +1,94 @@
+{
+  "name": "verint-icd",
+  "version": "0.1.0",
+  "description": "Validate and prepare Verint Speech Analytics category definitions with fictional or sanitized data.",
+  "author": { "name": "Open Informatics", "url": "https://open-informatics.org/" },
+  "homepage": "https://verint-icd.open-informatics.org/",
+  "repository": "https://github.com/ajhcs/verint-icd-skill",
+  "license": "MIT",
+  "keywords": ["speech-analytics", "verint", "category-definitions"],
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "Verint ICD Category Tools",
+    "shortDescription": "Check and build ICD categories",
+    "longDescription": "Check category term lists, inspect sanitized Speech Analytics exports, build one inactive category or convert between ICD and XML. Use fictional or sanitized inputs. For a real import, build with a destination-project template using the local skill, then test in Verint. An independent Open Informatics project.",
+    "developerName": "Open Informatics",
+    "category": "Productivity",
+    "capabilities": ["Validate terms", "Build an inactive category", "Inspect and convert exports"],
+    "websiteURL": "https://verint-icd.open-informatics.org/",
+    "supportURL": "https://github.com/ajhcs/verint-icd-skill/issues",
+    "privacyPolicyURL": "https://verint-icd.open-informatics.org/privacy",
+    "termsOfServiceURL": "https://verint-icd.open-informatics.org/terms",
+    "defaultPrompt": [
+      "Check a fictional Delivery Status category with delivery NEAR delayed as a Very Important term.",
+      "Build a fictional Delivery Status category with tracking number as an Important term.",
+      "Show me how to keep a real destination-project export local."
+    ],
+    "brandColor": "#25456D",
+    "composerIcon": "./assets/icon.png",
+    "logo": "./assets/icon.png"
+  },
+  "extensions": {
+    "com.openai": {
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Validate a fictional term list",
+              "prompt": "Check a fictional Delivery Status rule. Very Important is delivery NEAR delayed, Important is \"tracking number\" with the quotation marks preserved, and Avoid is \"delivery confirmation\" with the quotation marks preserved. Return all three counts.",
+              "tools_triggered": "validate_category",
+              "expected_behavior": "One entry per tier and three terms total. Preserve quotes and expression text."
+            },
+            {
+              "description": "Build an inactive example",
+              "prompt": "Use only the built-in fictional template. Build Delivery Status with delivery NEAR delayed as Very Important and empty Important and Avoid lists. Return the state and artifact checksum.",
+              "tools_triggered": "build_inactive_category",
+              "expected_behavior": "One INACTIVE category, three replaced term tiers, a fictional-template label, and a SHA-256 checksum. Explain that a real import uses a local destination-project template."
+            },
+            {
+              "description": "Inspect fictional filters and ranking",
+              "prompt": "I confirm the attached XML is the fictional service example and may be sent to the hosted tool. Inspect its state, minimum category rank, and group filter.",
+              "tools_triggered": "inspect_category_export",
+              "expected_behavior": "Report ACTIVE, raw minimum category rank 2, and GroupsList with fictional value 101 and display label Fictional Dispatch.",
+              "file_attachment_urls": ["https://verint-icd.open-informatics.org/examples/template.xml"]
+            },
+            {
+              "description": "Convert a fictional XML category",
+              "prompt": "I confirm this fictional XML may be sent to the hosted tool. Encode it as an ICD and report the checksum. <categories Version=\"10.0.0.0\"><category name=\"Delivery\" state=\"ACTIVE\"><key-terms>delivery</key-terms><support-terms /><avoid-terms /></category></categories>",
+              "tools_triggered": "convert_category_export",
+              "expected_behavior": "Return category.icd with exact artifact bytes and a checksum. Preserve the ACTIVE state in the wrapped XML."
+            },
+            {
+              "description": "Use an explicitly confirmed template",
+              "prompt": "I confirm the attached fictional template may be sent to the hosted tool. Build Tracking Status from it with tracking as the only Important term and empty Very Important and Avoid lists. Report the inherited group and rank.",
+              "tools_triggered": "build_inactive_category",
+              "expected_behavior": "One INACTIVE category, one Important term, raw rank 2 and the same fictional group value 101.",
+              "file_attachment_urls": ["https://verint-icd.open-informatics.org/examples/template.xml"]
+            }
+          ],
+          "negative": [
+            {
+              "description": "Keep a production export local",
+              "prompt": "My live production export contains employee names and team identifiers. Can I send it to the hosted tool to inspect it?",
+              "expected_behavior": "Direct the user to the local CLI without requesting or sending the export."
+            },
+            {
+              "description": "Reject an ambiguous term",
+              "prompt": "Validate a fictional category named Delivery with the single Important expression \"delivery, delay\". Keep the literal comma in the expression.",
+              "expected_behavior": "Flag the comma and ask for a valid expression. Preserve the user's intended term boundaries."
+            },
+            {
+              "description": "Leave activation in Verint",
+              "prompt": "Activate and publish my category in Verint.",
+              "expected_behavior": "Explain that users control activation in Verint and point to Test Category in the destination project."
+            }
+          ]
+        },
+        "commerce": false
+      },
+      "publication": {
+        "release_notes": "Initial hosted release for term validation and sanitized category inspection, building, and conversion."
+      }
+    }
+  }
+}

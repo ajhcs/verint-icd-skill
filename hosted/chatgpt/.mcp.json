@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "verint-icd": {
+      "url": "https://verint-icd.open-informatics.org/mcp",
+      "extensions": { "com.openai": { "auth": { "type": "none" } } }
+    }
+  }
+}

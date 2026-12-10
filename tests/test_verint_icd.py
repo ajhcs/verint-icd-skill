@@ -103,6 +103,16 @@ class FormatTests(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, "single text-only <avoid-terms>"):
                     operation(bad_xml)
 
+    def test_rejects_characters_the_xml_cannot_represent(self):
+        spec = example()
+        spec["name"] = "Delivery \u0000 Status"
+        with self.assertRaisesRegex(ValueError, "category name.*XML cannot represent"):
+            icd.validate_definition(spec)
+        spec = example()
+        spec["important"] = ["delivery \ud800"]
+        with self.assertRaisesRegex(ValueError, "important entry 1.*XML cannot represent"):
+            icd.build_xml(TEMPLATE, spec)
+
     def test_cli_build_inspect_decode_and_protect_existing_files(self):
         with TemporaryDirectory() as tmp:
             base = Path(tmp)

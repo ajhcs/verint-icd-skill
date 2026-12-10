@@ -1,0 +1,18 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.ajhcs/verint-icd",
+  "title": "Verint ICD Category Tools",
+  "description": "Validate term lists and build, inspect, or convert sanitized Verint Speech Analytics categories.",
+  "repository": {
+    "url": "https://github.com/ajhcs/verint-icd-skill",
+    "source": "github"
+  },
+  "version": "0.1.0",
+  "websiteUrl": "https://verint-icd.open-informatics.org/",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://verint-icd.open-informatics.org/mcp"
+    }
+  ]
+}

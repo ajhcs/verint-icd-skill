@@ -2,6 +2,12 @@
 
 Build an inactive Verint Speech Analytics category from a project export and a JSON list of terms. The tool also lets you inspect existing `.icd` files, decode them to XML, and encode edited XML back to `.icd`. It runs locally with Python 3.9 or later and uses only the standard library.
 
+## Hosted MCP
+
+The Cloudflare Worker exposes term-list validation, inspection, inactive category builds, and ICD/XML conversion over Streamable HTTP. Use fictional or sanitized inputs with the hosted service. Use the local workflow below for production exports, private category terms, and destination-project templates.
+
+See the [hosted MCP guide](hosted/README.md) for the connection, a fictional example, and the checks for deploying and listing a release.
+
 ## Build your first category
 
 1. Create a `local/` folder in the repository root. Git ignores it.

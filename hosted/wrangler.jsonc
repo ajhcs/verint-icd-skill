@@ -1,0 +1,21 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "verint-icd",
+  "main": "src/worker.py",
+  "compatibility_date": "2026-12-09",
+  "compatibility_flags": ["python_workers", "python_workers_314"],
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [
+    { "pattern": "verint-icd.open-informatics.org", "custom_domain": true }
+  ],
+  "build": { "command": "python3 stage.py" },
+  "observability": { "enabled": false },
+  "ratelimits": [
+    {
+      "name": "REQUEST_LIMIT",
+      "namespace_id": "2026120927",
+      "simple": { "limit": 120, "period": 60 }
+    }
+  ]
+}
